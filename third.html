@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CurrencyX - Modern Currency Converter</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .carousel-item {
+            height: 400px;
+            position: relative;
+        }
+        
+        .carousel-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 1;
+        }
+        
+        .carousel-caption {
+            z-index: 2;
+            bottom: 50%;
+            transform: translateY(50%);
+        }
+        
+        .slide-1 {
+            background: var(--primary-gradient);
+        }
+        
+        .slide-2 {
+            background: var(--secondary-gradient);
+        }
+        
+        .slide-3 {
+            background: var(--success-gradient);
+        }
+        
+        .converter-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .converter-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .currency-input {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 12px 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .currency-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .currency-select {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 12px 15px;
+            font-size: 1.1rem;
+        }
+        
+        .convert-btn {
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: bold;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+        
+        .convert-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .result-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-exchange-alt me-2"></i>CurrencyX
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#converter">Converter</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Carousel -->
+    <div id="currencyCarousel" class="carousel slide" data-bs-ride="carousel" style="margin-top: 56px;">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#currencyCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#currencyCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#currencyCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active slide-1">
+                <div class="carousel-caption d-flex flex-column justify-content-center h-100">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="fas fa-coins me-3"></i>Real-Time Currency Exchange
+                    </h1>
+                    <p class="lead">Convert currencies instantly with live exchange rates from around the world</p>
+                </div>
+            </div>
+            <div class="carousel-item slide-2">
+                <div class="carousel-caption d-flex flex-column justify-content-center h-100">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="fas fa-chart-line me-3"></i>Market Insights
+                    </h1>
+                    <p class="lead">Stay updated with the latest financial trends and currency fluctuations</p>
+                </div>
+            </div>
+            <div class="carousel-item slide-3">
+                <div class="carousel-caption d-flex flex-column justify-content-center h-100">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="fas fa-globe-americas me-3"></i>Global Coverage
+                    </h1>
+                    <p class="lead">Support for 150+ currencies from every corner of the globe</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#currencyCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#currencyCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- Currency Converter Section -->
+    <section id="converter" class="converter-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="converter-card">
+                        <div class="text-center mb-4">
+                            <h2 class="display-5 fw-bold text-primary">Currency Converter</h2>
+                            <p class="text-muted">Convert your money with real-time exchange rates</p>
+                        </div>
+
+                        <!-- Input Group -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Amount</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-primary text-white">
+                                        <i class="fas fa-dollar-sign"></i>
+                                    </span>
+                                    <input type="number" class="form-control currency-input" id="amount" placeholder="Enter amount" value="100" min="0" step="0.01">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">From Currency</label>
+                                <select class="form-select currency-select" id="fromCurrency">
+                                    <option value="USD" selected>USD - US Dollar</option>
+                                    <option value="EUR">EUR - Euro</option>
+                                    <option value="GBP">GBP - British Pound</option>
+                                    <option value="JPY">JPY - Japanese Yen</option>
+                                    <option value="AUD">AUD - Australian Dollar</option>
+                                    <option value="CAD">CAD - Canadian Dollar</option>
+                                    <option value="CHF">CHF - Swiss Franc</option>
+                                    <option value="CNY">CNY - Chinese Yuan</option>
+                                    <option value="INR">INR - Indian Rupee</option>
+                                    <option value="IDR">IDR - Indonesian Rupiah</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Convert Button -->
+                        <div class="text-center mb-4">
+                            <button class="btn convert-btn btn-lg" onclick="convertCurrency()">
+                                <i class="fas fa-exchange-alt me-2"></i>Convert Currency
+                            </button>
+                        </div>
+
+                        <!-- Output Group -->
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">To Currency</label>
+                                <select class="form-select currency-select" id="toCurrency">
+                                    <option value="EUR" selected>EUR - Euro</option>
+                                    <option value="USD">USD - US Dollar</option>
+                                    <option value="GBP">GBP - British Pound</option>
+                                    <option value="JPY">JPY - Japanese Yen</option>
+                                    <option value="AUD">AUD - Australian Dollar</option>
+                                    <option value="CAD">CAD - Canadian Dollar</option>
+                                    <option value="CHF">CHF - Swiss Franc</option>
+                                    <option value="CNY">CNY - Chinese Yuan</option>
+                                    <option value="INR">INR - Indian Rupee</option>
+                                    <option value="IDR">IDR - Indonesian Rupiah</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Converted Amount</label>
+                                <div class="result-display" id="result">
+                                    <i class="fas fa-calculator me-2"></i>
+                                    Click convert to see result
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Exchange rates are simulated for demo purposes
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2024 CurrencyX. All rights reserved.</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="social-icons text-md-end text-center">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample exchange rates (in a real app, these would come from an API)
+        const exchangeRates = {
+            'USD': { 'EUR': 0.85, 'GBP': 0.73, 'JPY': 110, 'AUD': 1.35, 'CAD': 1.25, 'CHF': 0.92, 'CNY': 6.45, 'INR': 74.5, 'IDR': 14250 },
+            'EUR': { 'USD': 1.18, 'GBP': 0.86, 'JPY': 129, 'AUD': 1.59, 'CAD': 1.47, 'CHF': 1.08, 'CNY': 7.59, 'INR': 87.8, 'IDR': 16765 },
+            'GBP': { 'USD': 1.37, 'EUR': 1.16, 'JPY': 151, 'AUD': 1.84, 'CAD': 1.71, 'CHF': 1.26, 'CNY': 8.84, 'INR': 102.1, 'IDR': 19521 },
+            'JPY': { 'USD': 0.0091, 'EUR': 0.0077, 'GBP': 0.0066, 'AUD': 0.012, 'CAD': 0.011, 'CHF': 0.0084, 'CNY': 0.059, 'INR': 0.68, 'IDR': 129.5 },
+            'AUD': { 'USD': 0.74, 'EUR': 0.63, 'GBP': 0.54, 'JPY': 81.5, 'CAD': 0.93, 'CHF': 0.68, 'CNY': 4.78, 'INR': 55.2, 'IDR': 10556 },
+            'CAD': { 'USD': 0.80, 'EUR': 0.68, 'GBP': 0.58, 'JPY': 88, 'AUD': 1.08, 'CHF': 0.74, 'CNY': 5.16, 'INR': 59.6, 'IDR': 11400 },
+            'CHF': { 'USD': 1.09, 'EUR': 0.93, 'GBP': 0.79, 'JPY': 120, 'AUD': 1.47, 'CAD': 1.36, 'CNY': 7.02, 'INR': 81.1, 'IDR': 15489 },
+            'CNY': { 'USD': 0.155, 'EUR': 0.132, 'GBP': 0.113, 'JPY': 17.05, 'AUD': 0.209, 'CAD': 0.194, 'CHF': 0.142, 'INR': 11.55, 'IDR': 2209 },
+            'INR': { 'USD': 0.0134, 'EUR': 0.0114, 'GBP': 0.0098, 'JPY': 1.47, 'AUD': 0.018, 'CAD': 0.017, 'CHF': 0.012, 'CNY': 0.087, 'IDR': 191.3 },
+            'IDR': { 'USD': 0.00007, 'EUR': 0.00006, 'GBP': 0.000051, 'JPY': 0.0077, 'AUD': 0.000095, 'CAD': 0.000088, 'CHF': 0.000065, 'CNY': 0.00045, 'INR': 0.0052 }
+        };
+
+        function convertCurrency() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const fromCurrency = document.getElementById('fromCurrency').value;
+            const toCurrency = document.getElementById('toCurrency').value;
+            const resultElement = document.getElementById('result');
+
+            if (!amount || amount <= 0) {
+                resultElement.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>Please enter a valid amount';
+                return;
+            }
+
+            if (fromCurrency === toCurrency) {
+                resultElement.innerHTML = `<i class="fas fa-equals me-2"></i>${amount.toFixed(2)} ${toCurrency}`;
+                return;
+            }
+
+            // Get exchange rate
+            const rate = exchangeRates[fromCurrency][toCurrency];
+            const convertedAmount = amount * rate;
+
+            // Format the result
+            let formattedAmount;
+            if (convertedAmount >= 1000) {
+                formattedAmount = convertedAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            } else {
+                formattedAmount = convertedAmount.toFixed(2);
+            }
+
+            resultElement.innerHTML = `<i class="fas fa-check-circle me-2"></i>${formattedAmount} ${toCurrency}`;
+        }
+
+        // Initialize with a default conversion
+        window.addEventListener('load', function() {
+            convertCurrency();
+        });
+
+        // Add smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

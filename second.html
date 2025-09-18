@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        /* micro clearfix */
+        .cf:before,
+        .cf:after {
+            content: " ";
+            /* 1 */
+            display: table;
+            /* 2 */
+        }
+
+        .cf:after {
+            clear: both;
+        }
+
+
+        body {
+            background-image: url(img/IMG_20230915_105634.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .container {
+            border-radius: 5%;
+            padding: 25px;
+            max-width: 500px;
+            margin-top: 50px;
+            background-color: antiquewhite;
+        }
+
+        .btn {
+            float: right;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container cf">
+        <div class="input-group mb-3">
+            <span class="input-group-text" id="inputGroup-sizing-default">Harga Mobil</span>
+            <input type="text" class="form-control" aria-label="Sizing example input" id="hargaMobil"
+                aria-describedby="inputGroup-sizing-default">
+        </div>
+        <div class="input-group mb-3">
+            <span class="input-group-text" id="inputGroup-sizing-default">DP</span>
+            <input type="text" class="form-control" aria-label="Sizing example input" id="dp"
+                aria-describedby="inputGroup-sizing-default">
+            <span class="input-group-text" id="inputGroup-sizing-default">%</span>
+        </div>
+        <div class="input-group mb-3">
+            <span class="input-group-text" id="inputGroup-sizing-default">Tenor</span>
+            <input type="text" class="form-control" aria-label="Sizing example input" id="tenor"
+                aria-describedby="inputGroup-sizing-default">
+            <span class="input-group-text" id="inputGroup-sizing-default">Tahun</span>
+
+        </div>
+        <button class="btn text-bg-danger" onclick="hitung()">Hitung</button>
+
+        <div id="jumlahbulan"></div>
+        <div id="dp"></div>
+        <div id="bunga"></div>
+        <div id="hasil"></div>
+    </div>
+
+
+
+    <script>
+        function hitung() {
+            let hargaMobil = document.getElementById("hargaMobil").value
+            let dp = document.getElementById("dp").value
+            let tahun = document.getElementById("tenor").value
+            let output = document.getElementById("hasil").value
+
+            let jumlahBulan = tahun * 12
+            let totalDp = (dp / 100) * hargaMobil
+            let bunga = 20 / 100
+            let totalAngsuran = ((hargaMobil + bunga) - totalDp) / jumlahBulan
+
+            document.getElementById("jumlahbulan").innerHTML = "Jumlah Bulan : " + jumlahBulan + " Bulan"
+            document.getElementById("dp").innerHTML = "DP : " + totalDp.toLocaleString()
+            document.getElementById("bunga").innerHTML = "Bunga : " + bunga * 100 + " %"
+            document.getElementById("hasil").innerHTML = "Total Angsuran Perbulan : Rp. " + totalAngsuran.toLocaleString()
+        }
+
+    </script>
+</body>
+
+</html>
